@@ -1,27 +1,195 @@
 {
-  "title": "Plantilla de Simulación",
+  "title": "Tomografía computarizada",
   "screens": {
-    "sim": "Simulación"
+    "attenuation": "Atenuación",
+    "projections": "Proyecciones",
+    "reconstruction": "Reconstrucción",
+    "exposureBudget": "Dosis limitada"
+  },
+  "common": {
+    "check": "Comprobar",
+    "correct": "Sí.",
+    "incorrect": "No exactamente.",
+    "case": "Caso",
+    "views": "Vistas",
+    "centimetersPattern": "{{value}} cm",
+    "degreesPattern": "{{value}}°"
+  },
+  "attenuation": {
+    "thicknessHeading": "Espesor de cada capa",
+    "lung": "Pulmón",
+    "softTissue": "Tejido blando",
+    "bone": "Hueso",
+    "boneFirst": "Primero el hueso",
+    "graphHeading": "Gráfica",
+    "fractionGraph": "Fracción de fotones restante",
+    "sumGraph": "Suma acumulada de μ × espesor",
+    "depthAxis": "Profundidad (cm)",
+    "sumHeading": "μ (por cm) × espesor (cm)",
+    "termPattern": "{{coefficient}} × {{thickness}} = {{contribution}}",
+    "sumPattern": "Suma: {{value}}",
+    "fractionPattern": "Fracción restante: T = e<sup>−{{sum}}</sup> = {{fraction}}",
+    "photonsPattern": "Llegan de cada 1000 enviados: {{value}}",
+    "question": "Si cada capa se duplica, T pasa a ser:",
+    "half": "T ÷ 2",
+    "squared": "T × T",
+    "same": "T, como antes",
+    "explainDoublingPattern": "La suma se duplica de {{sum}} a {{doubleSum}}, así que T pasa de {{fraction}} a {{newFraction}}: T × T.",
+    "explainNothing": "No hay nada en el haz, así que todos los fotones pasan y T sigue siendo 1."
+  },
+  "projections": {
+    "scannerTitle": "Escáner, visto de frente",
+    "sinogramTitle": "Sinograma: una columna por vista",
+    "viewTitle": "Esta vista: suma de μ × espesor",
+    "angleAxis": "Ángulo de la vista (grados)",
+    "positionAxis": "Posición en el detector (cm)",
+    "strongestPattern": "Rayo más absorbido: {{value}} cm",
+    "markerRayPattern": "Rayo por el marcador: {{value}} cm",
+    "markerPattern": "Marcador: x = {{x}} cm, y = {{y}} cm",
+    "angle": "Ángulo de la vista",
+    "scanAll": "Escanear todos los ángulos",
+    "showMarkerTrace": "Traza del marcador",
+    "showInside": "Mostrar el interior",
+    "task": "Pon el marcador en la varilla densa",
+    "mismatchPattern": "Ahí no. En la vista a {{angle}}°, la varilla está en {{rod}} cm del detector, pero el marcador está en {{marker}} cm.",
+    "ambiguous": "El marcador encaja con todas las vistas registradas, pero también otros lugares a lo largo del rayo. Registra más vistas.",
+    "foundPattern": "Sí. La varilla está en x = {{x}} cm, y = {{y}} cm. Su traza es s = x cos θ + y sen θ."
+  },
+  "reconstruction": {
+    "object": "Objeto",
+    "ordinaryTitle": "Retroproyección simple",
+    "filteredTitle": "Retroproyección filtrada",
+    "fixedScale": "Blanco: 0.6 por cm o más",
+    "relativeScale": "Blanco: el píxel más brillante",
+    "lineGraphTitle": "μ a lo largo de la línea discontinua (por cm); imagen simple reescalada",
+    "lineAxis": "x (cm)",
+    "rod": "Una varilla en el aire",
+    "chest": "Tórax",
+    "pins": "Dos clavos densos",
+    "coverage": "Rango de ángulos",
+    "lineHeight": "Altura de la línea",
+    "question": "¿Qué ayudaría más?",
+    "moreViews": "Más vistas",
+    "widerRange": "Un rango de ángulos más amplio",
+    "neither": "Nada: ya está muy cerca",
+    "errorsPattern": "Error típico ahora: {{now}} por cm. Con 180 vistas: {{moreViews}}. Con los 180°: {{widerRange}}.",
+    "explainMoreViews": "Muy pocas vistas dejan rayas.",
+    "explainWiderRange": "Se pierden los bordes que ningún rayo recorre.",
+    "explainNeither": "La imagen ya es casi la de un escaneo completo.",
+    "explainBoth": "Ambas cosas ayudarían casi igual."
+  },
+  "exposureBudget": {
+    "imageTitle": "Imagen filtrada del corte",
+    "scanHint": "Pulsa Escanear para obtener una imagen",
+    "scaleNote": "Escala de grises: negro 0.1 por cm, blanco 0.3 por cm",
+    "tissue": "Tejido blando: 0.200 por cm",
+    "probePattern": "Dentro del marcador: {{mean}} ± {{deviation}} por cm.",
+    "noImage": "Aún no hay escaneo.",
+    "logHeading": "Escaneos de este caso",
+    "grainNote": "El grano es cuánto varían los píxeles (por cm) en el tejido uniforme del centro.",
+    "scanColumn": "Escaneo",
+    "photonsColumn": "Por rayo",
+    "electronicsColumn": "Ruido elec.",
+    "grainColumn": "Grano",
+    "on": "sí",
+    "off": "no",
+    "budgetHeading": "Fotones para todo el escaneo",
+    "lowBudget": "0.3 millones por celda",
+    "mediumBudget": "1 millón por celda",
+    "highBudget": "3 millones por celda",
+    "photonsPattern": "Fotones por rayo: {{value}}",
+    "electronicNoise": "Ruido electrónico",
+    "scan": "Escanear",
+    "task": "Pon el marcador en la mancha tenue",
+    "noScan": "Primero escanea el corte.",
+    "missedPattern": "Ahí no. El marcador indica {{mean}} y el tejido blando es {{tissue}}. Una zona clara también puede ser ruido o una raya.",
+    "foundPattern": "Sí. Ahora se ve el contorno de la mancha. Su valor real es {{spot}} por cm y el marcador indica {{mean}}."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "markerName": "Marcador",
+      "caseHelp": "Cada caso esconde un objeto distinto. Un número de caso siempre da el mismo.",
+      "casePattern": "Caso {{case}}. Hay un nuevo objeto oculto.",
+      "resetAllHelp": "Devuelve esta pantalla a su estado inicial.",
+      "resetAll": "Pantalla reiniciada."
+    },
+    "attenuation": {
       "screenSummary": {
-        "playArea": "El área de juego muestra el contenido principal de la simulación.",
-        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-        "interactionHint": "Explora la simulación interactuando con sus controles."
+        "playArea": "El área de juego muestra un haz de rayos X que atraviesa capas de pulmón, tejido blando y hueso hasta un detector, una gráfica según la profundidad y la suma de μ por el espesor.",
+        "controlArea": "El área de control ajusta las capas, elige la gráfica y comprueba una predicción sobre duplicarlas.",
+        "interactionHint": "Cambia un espesor y compara cómo responden la suma y la fracción."
       },
-      "currentDetails": "La simulación está en su estado inicial.",
+      "currentDetailsPattern": "El haz atraviesa {{lung}} cm de pulmón, {{softTissue}} cm de tejido blando y {{bone}} cm de hueso, {{order}}. La suma de μ por el espesor es {{sum}} y la fracción de fotones restante es {{fraction}}.",
+      "lungFirst": "primero el pulmón",
+      "boneFirst": "primero el hueso",
       "controls": {
-        "exampleControl": "Control de ejemplo",
-        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+        "thicknessHelp": "Ajusta cuánto recorre el haz en este material.",
+        "boneFirstHelp": "Invierte el orden en que el haz encuentra las capas.",
+        "graphHelp": "Elige qué se dibuja según la profundidad.",
+        "questionHelp": "T es la fracción de fotones restante. Predice y comprueba.",
+        "checkHelp": "Comprueba tu predicción y explica el resultado."
+      }
+    },
+    "projections": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra un escáner alrededor de un cilindro con una varilla densa oculta, un marcador móvil, el sinograma registrado hasta ahora y una gráfica de la vista actual.",
+        "controlArea": "El área de control elige un caso, gira el escáner y comprueba si el marcador está en la varilla.",
+        "interactionHint": "La vista a 0° da la x de la varilla y la vista a 90° da su y."
+      },
+      "currentDetailsPattern": "Caso {{case}}. El ángulo de la vista es {{angle}}° y hay {{count}} de {{total}} vistas registradas. En esta vista el rayo más absorbido está en {{strongest}} cm y el rayo por el marcador en {{markerRay}} cm. El marcador está en x {{x}} cm, y {{y}} cm. {{inside}}",
+      "insideHidden": "El interior está oculto.",
+      "insideShownPattern": "La varilla densa está en x {{x}} cm, y {{y}} cm.",
+      "controls": {
+        "markerHelp": "Muévelo con las teclas de flecha. Mantén Mayús para pasos más pequeños.",
+        "angleHelp": "Gira la fuente y el detector, y registra cada vista por la que pasan.",
+        "scanAllHelp": "Registra las vistas en todos los ángulos.",
+        "showMarkerTraceHelp": "Dibuja dónde aparecería en el sinograma un objeto situado en el marcador.",
+        "showInsideHelp": "Muestra la varilla y un tapón más tenue dentro del cilindro.",
+        "checkHelp": "Compara el marcador con las vistas registradas."
       },
       "responses": {
-        "resetAll": "La simulación se ha restablecido a su estado inicial."
+        "movedPattern": "Marcador en x {{x}}, y {{y}}. Su rayo está en {{markerRay}} cm y el más absorbido en {{strongest}} cm.",
+        "allRecorded": "Las 60 vistas están registradas."
+      }
+    },
+    "reconstruction": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra un objeto, su imagen por retroproyección simple, su imagen por retroproyección filtrada y una gráfica de las tres a lo largo de una línea.",
+        "controlArea": "El área de control elige el objeto, el número y el rango de vistas y la línea, y comprueba tu respuesta sobre qué limita la imagen filtrada.",
+        "interactionHint": "Compara muchas vistas en un rango estrecho con pocas vistas en todo el rango."
+      },
+      "currentDetailsPattern": "Objeto: {{object}}. El escaneo tiene {{views}} vistas repartidas en {{range}}°. En la línea a {{height}} cm de altura, la imagen filtrada suele diferir del objeto en {{error}} por cm.",
+      "controls": {
+        "objectHelp": "Elige qué se escanea.",
+        "viewsHelp": "Ajusta cuántas vistas se reparten en el rango de ángulos.",
+        "coverageHelp": "Ajusta cuánto gira el escáner, desde 0°.",
+        "lineHeightHelp": "Mueve la línea en la que se comparan las imágenes.",
+        "questionHelp": "Juzga la imagen filtrada y comprueba.",
+        "checkHelp": "Prueba ambos cambios y compara los errores que quedan."
+      }
+    },
+    "exposureBudget": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra la última imagen de un corte con una mancha tenue oculta, un marcador móvil que promedia la imagen y una tabla de escaneos.",
+        "controlArea": "El área de control elige un caso, reparte los fotones entre las vistas, escanea y comprueba si el marcador está en la mancha.",
+        "interactionHint": "Escanea y mueve el marcador en busca de una lectura mayor que la del tejido blando."
+      },
+      "currentDetailsPattern": "Caso {{case}}. El próximo escaneo tendrá {{views}} vistas con {{photons}} fotones por rayo. Ruido electrónico: {{noise}}. {{latest}}",
+      "controls": {
+        "markerHelp": "Promedia la imagen dentro de su círculo. Muévelo con las teclas de flecha. Mantén Mayús para pasos más pequeños.",
+        "budgetHelp": "Ajusta los fotones que comparten todas las vistas de un escaneo.",
+        "viewsHelp": "Reparte los fotones entre este número de vistas.",
+        "electronicNoiseHelp": "Añade a cada lectura un error aleatorio de unos 40 fotones, por pocos que tenga.",
+        "scanHelp": "Crea una imagen nueva con los ajustes actuales.",
+        "checkHelp": "Compara el marcador con la mancha oculta."
+      },
+      "responses": {
+        "scannedPattern": "Escaneo {{number}}: {{views}} vistas con {{photons}} fotones por rayo. Grano {{grain}} por cm.",
+        "movedPattern": "Marcador en x {{x}}, y {{y}}. {{probe}}"
       }
     }
   },
   "preferences": {
-    "title": "Simulación",
-    "exampleToggle": "Ejemplo de alternancia"
+    "title": "Simulación"
   }
 }

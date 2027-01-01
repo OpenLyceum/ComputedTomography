@@ -21,24 +21,41 @@ import "./brand.js";
 
 import { onReadyToLaunch, PreferencesModel, Sim } from "scenerystack/sim";
 import { Tandem } from "scenerystack/tandem";
+import { AttenuationScreen } from "./attenuation/AttenuationScreen.js";
+import ComputedTomographyColors from "./ComputedTomographyColors.js";
+import { ExposureBudgetScreen } from "./exposure-budget/ExposureBudgetScreen.js";
 import { StringManager } from "./i18n/StringManager.js";
-import { SimPreferencesModel } from "./preferences/SimPreferencesModel.js";
-import { SimPreferencesNode } from "./preferences/SimPreferencesNode.js";
-import SimColors from "./SimColors.js";
-import { SimScreen } from "./sim-screen/SimScreen.js";
+import { ComputedTomographyPreferencesModel } from "./preferences/ComputedTomographyPreferencesModel.js";
+import { ComputedTomographyPreferencesNode } from "./preferences/ComputedTomographyPreferencesNode.js";
+import { ProjectionsScreen } from "./projections/ProjectionsScreen.js";
+import { ReconstructionScreen } from "./reconstruction/ReconstructionScreen.js";
 
 onReadyToLaunch(() => {
   const stringManager = StringManager.getInstance();
 
-  // Simulation-specific preferences; initial values come from simQueryParameters.
-  const simPreferences = new SimPreferencesModel(Tandem.ROOT.createTandem("preferences"));
+  // Simulation-specific preferences; initial values come from computedTomographyQueryParameters.
+  const simPreferences = new ComputedTomographyPreferencesModel(Tandem.ROOT.createTandem("preferences"));
 
   const screens = [
-    new SimScreen({
-      // The screen name Property updates automatically when the locale changes
-      name: stringManager.getScreenNames().simStringProperty,
-      tandem: Tandem.ROOT.createTandem("simScreen"),
-      backgroundColorProperty: SimColors.backgroundColorProperty,
+    new AttenuationScreen({
+      name: stringManager.getScreenNames().attenuationStringProperty,
+      tandem: Tandem.ROOT.createTandem("attenuationScreen"),
+      backgroundColorProperty: ComputedTomographyColors.backgroundColorProperty,
+    }),
+    new ProjectionsScreen({
+      name: stringManager.getScreenNames().projectionsStringProperty,
+      tandem: Tandem.ROOT.createTandem("projectionsScreen"),
+      backgroundColorProperty: ComputedTomographyColors.backgroundColorProperty,
+    }),
+    new ReconstructionScreen({
+      name: stringManager.getScreenNames().reconstructionStringProperty,
+      tandem: Tandem.ROOT.createTandem("reconstructionScreen"),
+      backgroundColorProperty: ComputedTomographyColors.backgroundColorProperty,
+    }),
+    new ExposureBudgetScreen({
+      name: stringManager.getScreenNames().exposureBudgetStringProperty,
+      tandem: Tandem.ROOT.createTandem("exposureBudgetScreen"),
+      backgroundColorProperty: ComputedTomographyColors.backgroundColorProperty,
     }),
   ];
 
@@ -54,7 +71,7 @@ onReadyToLaunch(() => {
       simulationOptions: {
         customPreferences: [
           {
-            createContent: (tandem: Tandem) => new SimPreferencesNode(simPreferences, tandem),
+            createContent: (tandem: Tandem) => new ComputedTomographyPreferencesNode(simPreferences, tandem),
           },
         ],
       },

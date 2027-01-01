@@ -12,15 +12,19 @@
 
 import { StringProperty } from "scenerystack/axon";
 import { Tandem } from "scenerystack/tandem";
-// seed:soak-imports:start
-import SimColors from "../../src/SimColors.js";
-import { SimScreen } from "../../src/sim-screen/SimScreen.js";
-// seed:soak-imports:end
+import { AttenuationScreen } from "../../src/attenuation/AttenuationScreen.js";
+import ComputedTomographyColors from "../../src/ComputedTomographyColors.js";
+import { ExposureBudgetScreen } from "../../src/exposure-budget/ExposureBudgetScreen.js";
+import { ProjectionsScreen } from "../../src/projections/ProjectionsScreen.js";
+import { ReconstructionScreen } from "../../src/reconstruction/ReconstructionScreen.js";
 import { describeHeadlessSoak } from "../helpers/headlessSoak.js";
 
 describeHeadlessSoak({
-  // seed:soak-screens:start
-  screens: () => [new SimScreen({ name: new StringProperty("Sim"), tandem: Tandem.OPT_OUT })],
-  tracked: () => ({ SimColors }),
-  // seed:soak-screens:end
+  screens: () => [
+    new AttenuationScreen({ name: new StringProperty("Attenuation"), tandem: Tandem.OPT_OUT }),
+    new ProjectionsScreen({ name: new StringProperty("Projections"), tandem: Tandem.OPT_OUT }),
+    new ReconstructionScreen({ name: new StringProperty("Reconstruction"), tandem: Tandem.OPT_OUT }),
+    new ExposureBudgetScreen({ name: new StringProperty("Exposure Budget"), tandem: Tandem.OPT_OUT }),
+  ],
+  tracked: () => ({ ComputedTomographyColors }),
 });

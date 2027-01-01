@@ -1,144 +1,51 @@
-# Implementation Notes - SceneryStack Template
+# Implementation notes — Computed Tomography
 
-Developer-facing notes on the **SceneryStackTemplate** scaffold. **Replace and expand this file when
-forking** to describe your sim's real architecture, following the outline in
-[Baton `doc/sim-docs.md`](https://github.com/OpenLyceum/Baton/blob/main/doc/sim-docs.md)
-(Architecture, Key design decisions, sim-specific sections, Testing). The sections below about
-the template itself (forking checklist, multi-screen, PWA, stubs) do not belong in a sim's notes.
-Until then, this documents what the template provides out of the box.
+Developer-facing notes for `computed-tomography`. The physics and every configured number are described for educators
+in [model.md](model.md).
 
-## Architecture Overview
-
-SceneryStackTemplate is the fleet-canonical starting point for new SceneryStack sims (one or N screens).
-It demonstrates Model–View separation, color profiles, localization, reset behavior, accessibility
-reference wiring, and reusable common components — **without** domain physics.
+## Architecture
 
 ```
-main.ts
-  └─ SimScreen             (Screen<SimModel, SimScreenView>)
-       ├─ SimModel          state + logic  (src/sim-screen/model/)  ← stub: add physics here
-       └─ SimScreenView     visuals        (src/sim-screen/view/)
-            ├─ SimScreenSummaryContent     (PDOM overview — reference a11y pattern)
-            └─ SimKeyboardHelpContent      (keyboard help dialog)
-
-src/common/
-  ├─ SimPanel.ts           pre-themed panel (uses SimColors)
-  ├─ SimButtonOptions.ts   flat button / combo-box option bundles
-  └─ TimeModel.ts          composable play/pause + elapsed time
-
-src/preferences/
-  ├─ SimPreferencesModel   sim-specific pref state
-  ├─ SimPreferencesNode    pref UI in Preferences → Simulation
-  └─ simQueryParameters    QueryStringMachine declarations
+src/
+  common/model/phantom.ts       slices made of discs; exact attenuation along a ray
+  common/model/tomography.ts    scans, ramp filter, backprojection, image statistics
+  common/model/photonNoise.ts   Poisson counting and electronic noise
+  common/model/ChoiceCheck.ts   a multiple-choice answer with a separate submitted copy
+  common/view/                  gray image, graph frame, slice marker, control factories
+  attenuation/                  AttenuationModel; beam, depth graphs, written-out sum
+  projections/                  hiddenRod, ProjectionsModel; scanner, sinogram, present view
+  reconstruction/               phantoms, ReconstructionModel; three images, line graph
+  exposure-budget/              hiddenSpot, ExposureBudgetModel; noisy image, scan log
 ```
 
-Data flows Model → View through AXON `Property` objects (`.link()` / `.lazyLink()`). The view never
-integrates physics; the model never imports scenery.
+- There is no clock. Every screen is a function of its settings, so the models have no `step`.
+- Screens with feedback have a `*Descriptions.ts` module that builds localized text once for the panel, the spoken
+  response and the screen summary.
 
-## Forking checklist
+## Key design decisions
 
-### Automated rename + scaffold (recommended)
+- **Exact data.** Phantoms are discs, so ideal readings come from chord lengths and not from a pixel image. Artifacts on
+  screen come from the scan, not from how the object was drawn.
+- **Sampled ramp kernel.** The filter uses the kernel's exact sample values in space. Sampling |f| in frequency would shift the
+  average level of the image.
+- **Image rows.** Row 0 is the greatest y. `rowAt`, `circleStatistics` and `rasterize` share that rule, and a test uses a disc that is off
+  center by different amounts in x and y to catch a mirrored image.
+- **Fixed gray scales.** Filtered images keep one scale, so noise and streaks can be compared between settings. Only the ordinary
+  image is scaled to its own maximum, and its note says so.
+- **The diagnosis is calculated.** `diagnose` reconstructs both remedies and compares the errors. It runs only when an
+  answer is submitted, because it takes four reconstructions.
+- **Verdicts come from the evidence.** In Projections a wrong marker is told the recorded view it misses most. A marker that
+  fits the recorded views without being settled by them gets "ambiguous".
+- **The sweep records.** Moving the angle slider records all the views between the old and new angles, as a turning scanner would.
+- **Repeatable noise.** The seed of a scan is its case and its number within the case, so a class sees the same images.
+- **Beam shading.** Each depth step lays a faint shade from there to the detector. The shades multiply, so the drawn
+  brightness is the transmitted fraction, and there are no seams between steps.
+- **Lifetime.** View nodes live as long as the sim and have no `dispose`. The models define one and are in the leak suite.
 
-```sh
-npm run rename -- --id my-sim --name "My Simulation"
-npm run scaffold-screens -- --screens Intro,Lab   # or omit --screens for one screen
-npm run check
-```
+## Testing
 
-Or from the workspace: `Baton/scripts/create-sim.sh --repo MySim --name "My Simulation"`.
-
-`scripts/rename-sim.ts` updates sim-level identifiers (package id, Colors, Preferences).
-`scripts/scaffold-screens.ts` emits fleet-named screen folders and wires main/strings/icons.
-
-### Manual steps (after rename/scaffold or if skipping the scripts)
-
-1. **`doc/model.md`** — educator physics (equations, ranges, simplifications).
-2. **`doc/implementation-notes.md`** — this file, rewritten for your architecture.
-3. **Screen model(s)** — real Properties, `step(dt)`, `reset()`; compose `TimeModel` if animated.
-4. **Screen view(s)** — play area + controls; wire `ResetAllButton` to `model.reset()`.
-5. **`*Colors.ts`** — sim palette (default + projector profiles).
-6. **Locale JSON** — title, strings, `a11y` keys; register locales in `init.ts`.
-7. **`public/icons/icon.svg`** → `npm run icons`; align theme color in `index.html` / vite config.
-8. **`tests/setup.ts`** — `init({ name: … })` must match `package.json` name after rename.
-9. **`AGENTS.md`** — sim-specific file map and pitfalls for AI assistants.
-
-## Common components (keep when forking)
-
-### SimPanel
-
-Every control panel should use `SimPanel` so projector-mode switching is automatic:
-
-```typescript
-import { SimPanel } from "../../common/SimPanel.js";
-const panel = new SimPanel(content);
-const panelWide = new SimPanel(content, { xMargin: 20 });
-```
-
-### TimeModel
-
-Compose into your screen model for animation (do not subclass `TimeModel`):
-
-```typescript
-export class MyModel implements TModel {
-  public readonly timer = new TimeModel();  // { initiallyPlaying: true } to auto-play
-
-  public step(dt: number): void {
-    if (!this.timer.isPlayingProperty.value) return;
-    this.stepOnce(dt);
-  }
-  public stepOnce(dt: number): void {  // step-forward calls this while paused
-    this.timer.advance(dt);
-    // physics uses this.timer.timeProperty.value
-  }
-  public reset(): void { this.timer.reset(); /* restore initial state */ }
-}
-```
-
-Wire `TimeControlNode` to `model.timer.isPlayingProperty` in the view (plus
-`timeSpeedProperty` / `timeSpeeds` when using `timeSpeedMultipliers`). The file is
-template-owned; configure it through options rather than editing a copy.
-
-### SimButtonOptions
-
-Spread flat button options into every push/round button and `TimeControlNode` (see `AGENTS.md`).
-Use `SIM_COMBO_BOX_OPTIONS` + `LIGHT_SURFACE_TEXT_FILL` for light control surfaces on dark panels.
-
-## Accessibility (reference implementation)
-
-The template is the **canonical OpenLyceum a11y reference**:
-
-- PDOM `accessibleName` on interactive nodes (prefer live `StringProperty`s).
-- `SimScreenSummaryContent` with a live `currentDetailsContent` `DerivedProperty` over model state.
-- Explicit `pdomOrder` + `SimKeyboardHelpContent`.
-- Strings under `a11y.<screenKey>` in locale JSON → `StringManager.getSimA11yStrings()` (per screen) and `getA11yStrings()` (whole tree).
-
-Full checklist: [Baton/ACCESSIBILITY.md](https://github.com/OpenLyceum/Baton/blob/main/ACCESSIBILITY.md).
-
-## Testing (fleet layout — keep when forking)
-
-| Path | Purpose |
-|---|---|
-| `vitest.config.ts` | `happy-dom`; `setupFiles: ["./tests/setup.ts"]`; `execArgv: ["--expose-gc"]` |
-| `tests/setup.ts` | Canvas/AudioContext mocks + `init()` before SceneryStack imports |
-| `tests/TimeModel.test.ts` | **Replace** with real model/physics tests mirroring `src/` |
-| `tests/memory-leak.test.ts` | WeakRef + `forceGC` dispose regression |
-| `tests/fuzz/fuzz.spec.ts` | Optional Playwright smoke via `?fuzz` |
-
-Run `npm test`. Expand `memory-leak.test.ts` when adding runtime-created nodes or Property links.
-
-## Multi-screen simulations
-
-Default is single-screen. To add screens, see **`doc/multi-screen.md`**: per-screen folders mirroring
-`src/sim-screen/`, `StringManager` screen-name getters, optional shared root model, a shared
-`src/common/{SimName}ScreenIcons.ts` module (`create{Screen}Icon()` factories wired as
-`homeScreenIcon` / `navigationBarIcon`), and register all screens in `main.ts`.
-
-## PWA
-
-After `npm run build`, the sim is installable offline via Workbox (`dist/manifest.webmanifest`).
-
-## Known template stubs (remove when forking)
-
-- `SimModel.step()` / `reset()` — empty placeholders until you add physics.
-- Placeholder play-area content in `SimScreenView` — replace with real UI.
-- `tests/TimeModel.test.ts` — sample only; add tests for your model under `tests/`.
+- `tests/common/model/` checks rays, filtered values and positions, the halo of ordinary backprojection, and the size of the noise.
+- `tests/**/model/*.test.ts` covers each screen's model. All 40 cases of both hidden-object screens are checked to be solvable, and the
+  trade-off between views and noise is measured with and without electronic noise.
+- `tests/memory-leak.test.ts` covers the models.
+- Fuzz with a free port: `FUZZ_SEED=n FUZZ_PORT=5299 npm run test:fuzz:quick`.

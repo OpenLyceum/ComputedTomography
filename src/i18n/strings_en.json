@@ -1,27 +1,195 @@
 {
-  "title": "SceneryStack Template",
+  "title": "Computed Tomography",
   "screens": {
-    "sim": "Sim"
+    "attenuation": "Attenuation",
+    "projections": "Projections",
+    "reconstruction": "Reconstruction",
+    "exposureBudget": "Exposure Budget"
+  },
+  "common": {
+    "check": "Check",
+    "correct": "Yes.",
+    "incorrect": "Not quite.",
+    "case": "Case",
+    "views": "Views",
+    "centimetersPattern": "{{value}} cm",
+    "degreesPattern": "{{value}}°"
+  },
+  "attenuation": {
+    "thicknessHeading": "Thickness of each layer",
+    "lung": "Lung",
+    "softTissue": "Soft tissue",
+    "bone": "Bone",
+    "boneFirst": "Bone first",
+    "graphHeading": "Graph",
+    "fractionGraph": "Fraction of photons left",
+    "sumGraph": "Running sum of μ × thickness",
+    "depthAxis": "Depth (cm)",
+    "sumHeading": "μ (per cm) × thickness (cm)",
+    "termPattern": "{{coefficient}} × {{thickness}} = {{contribution}}",
+    "sumPattern": "Sum: {{value}}",
+    "fractionPattern": "Fraction left: T = e<sup>−{{sum}}</sup> = {{fraction}}",
+    "photonsPattern": "Arriving for every 1000 sent: {{value}}",
+    "question": "If every layer doubles, T becomes:",
+    "half": "T ÷ 2",
+    "squared": "T × T",
+    "same": "T, as before",
+    "explainDoublingPattern": "The sum doubles from {{sum}} to {{doubleSum}}, so T goes from {{fraction}} to {{newFraction}}: T × T.",
+    "explainNothing": "Nothing is in the beam, so every photon gets through and T stays 1."
+  },
+  "projections": {
+    "scannerTitle": "Scanner, seen end on",
+    "sinogramTitle": "Sinogram: one column for each view",
+    "viewTitle": "This view: sum of μ × thickness",
+    "angleAxis": "View angle (degrees)",
+    "positionAxis": "Position on the detector (cm)",
+    "strongestPattern": "Most absorbed ray: {{value}} cm",
+    "markerRayPattern": "Ray through the marker: {{value}} cm",
+    "markerPattern": "Marker: x = {{x}} cm, y = {{y}} cm",
+    "angle": "View angle",
+    "scanAll": "Scan All Angles",
+    "showMarkerTrace": "Trace of the marker",
+    "showInside": "Show the inside",
+    "task": "Put the marker on the dense rod",
+    "mismatchPattern": "Not there. In the view at {{angle}}°, the rod is at {{rod}} cm on the detector, but the marker is at {{marker}} cm.",
+    "ambiguous": "The marker fits every view so far, but so do other places along the ray. Record more views.",
+    "foundPattern": "Yes. The rod is at x = {{x}} cm, y = {{y}} cm. Its trace is s = x cos θ + y sin θ."
+  },
+  "reconstruction": {
+    "object": "Object",
+    "ordinaryTitle": "Ordinary backprojection",
+    "filteredTitle": "Filtered backprojection",
+    "fixedScale": "White: 0.6 per cm or more",
+    "relativeScale": "White: the brightest pixel",
+    "lineGraphTitle": "μ along the dashed line (per cm); ordinary image scaled to fit",
+    "lineAxis": "x (cm)",
+    "rod": "One rod in air",
+    "chest": "Chest",
+    "pins": "Two dense pins",
+    "coverage": "Range of angles",
+    "lineHeight": "Height of line",
+    "question": "What would help most?",
+    "moreViews": "More views",
+    "widerRange": "A wider range of angles",
+    "neither": "Neither: it is close already",
+    "errorsPattern": "Typical error now: {{now}} per cm. With 180 views: {{moreViews}}. With all 180°: {{widerRange}}.",
+    "explainMoreViews": "Too few views leave streaks.",
+    "explainWiderRange": "Edges that no ray runs along are lost.",
+    "explainNeither": "The image is already close to a full scan.",
+    "explainBoth": "Both would help about equally."
+  },
+  "exposureBudget": {
+    "imageTitle": "Filtered image of the slice",
+    "scanHint": "Press Scan to make an image",
+    "scaleNote": "Gray scale: black 0.1 per cm, white 0.3 per cm",
+    "tissue": "Soft tissue: 0.200 per cm",
+    "probePattern": "Inside the marker: {{mean}} ± {{deviation}} per cm.",
+    "noImage": "No scan yet.",
+    "logHeading": "Scans of this case",
+    "grainNote": "Grain is how much pixels vary (per cm) in the even tissue at the center.",
+    "scanColumn": "Scan",
+    "photonsColumn": "Per ray",
+    "electronicsColumn": "Elec. noise",
+    "grainColumn": "Grain",
+    "on": "on",
+    "off": "off",
+    "budgetHeading": "Photons for the whole scan",
+    "lowBudget": "0.3 million per detector cell",
+    "mediumBudget": "1 million per detector cell",
+    "highBudget": "3 million per detector cell",
+    "photonsPattern": "Photons per ray: {{value}}",
+    "electronicNoise": "Electronic noise",
+    "scan": "Scan",
+    "task": "Put the marker on the faint spot",
+    "noScan": "Scan the slice first.",
+    "missedPattern": "Not there. The marker reads {{mean}}, and soft tissue is {{tissue}}. A bright patch can also be noise or a streak.",
+    "foundPattern": "Yes. The spot is now outlined. Its true value is {{spot}} per cm, and the marker reads {{mean}}."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "markerName": "Marker",
+      "caseHelp": "Each case hides a different object. A case number always gives the same one.",
+      "casePattern": "Case {{case}}. A new object is hidden.",
+      "resetAllHelp": "Returns this screen to its starting state.",
+      "resetAll": "Screen reset."
+    },
+    "attenuation": {
       "screenSummary": {
-        "playArea": "The play area shows the main simulation content.",
-        "controlArea": "The control area has a Reset All button that returns the simulation to its starting state.",
-        "interactionHint": "Explore the simulation by interacting with its controls."
+        "playArea": "The play area shows an X-ray beam crossing layers of lung, soft tissue and bone on its way to a detector, a graph against depth, and the sum of μ times thickness.",
+        "controlArea": "The control area sets the layers, chooses the graph, and checks a prediction about doubling them.",
+        "interactionHint": "Change one thickness and compare how the sum and the fraction respond."
       },
-      "currentDetails": "The simulation is in its initial state.",
+      "currentDetailsPattern": "The beam crosses {{lung}} cm of lung, {{softTissue}} cm of soft tissue and {{bone}} cm of bone, {{order}}. The sum of μ times thickness is {{sum}}, and the fraction of photons left is {{fraction}}.",
+      "lungFirst": "lung first",
+      "boneFirst": "bone first",
       "controls": {
-        "exampleControl": "Example control",
-        "resetAllHelp": "Returns the simulation to its starting state."
+        "thicknessHelp": "Sets how far the beam travels in this material.",
+        "boneFirstHelp": "Reverses the order in which the beam meets the layers.",
+        "graphHelp": "Chooses what is drawn against depth.",
+        "questionHelp": "T is the fraction of photons left. Predict, then check.",
+        "checkHelp": "Checks your prediction and explains the result."
+      }
+    },
+    "projections": {
+      "screenSummary": {
+        "playArea": "The play area shows a scanner around a cylinder with a hidden dense rod, a movable marker, the sinogram recorded so far, and a graph of the present view.",
+        "controlArea": "The control area chooses a case, turns the scanner, and checks whether the marker is on the rod.",
+        "interactionHint": "The view at 0° gives the rod's x, and the view at 90° gives its y."
+      },
+      "currentDetailsPattern": "Case {{case}}. The view angle is {{angle}}°, and {{count}} of {{total}} views are recorded. In this view the most absorbed ray is at {{strongest}} cm and the ray through the marker is at {{markerRay}} cm. The marker is at x {{x}} cm, y {{y}} cm. {{inside}}",
+      "insideHidden": "The inside is hidden.",
+      "insideShownPattern": "The dense rod is at x {{x}} cm, y {{y}} cm.",
+      "controls": {
+        "markerHelp": "Move with the arrow keys. Hold Shift for smaller steps.",
+        "angleHelp": "Turns the source and detector, and records every view they pass.",
+        "scanAllHelp": "Records the views at all angles.",
+        "showMarkerTraceHelp": "Draws where an object at the marker would appear in the sinogram.",
+        "showInsideHelp": "Shows the rod and a fainter plug inside the cylinder.",
+        "checkHelp": "Compares the marker with the recorded views."
       },
       "responses": {
-        "resetAll": "Simulation reset to its initial state."
+        "movedPattern": "Marker at x {{x}}, y {{y}}. Its ray is at {{markerRay}} cm, and the most absorbed ray is at {{strongest}} cm.",
+        "allRecorded": "All 60 views are recorded."
+      }
+    },
+    "reconstruction": {
+      "screenSummary": {
+        "playArea": "The play area shows an object, its image by ordinary backprojection, its image by filtered backprojection, and a graph of all three along one line.",
+        "controlArea": "The control area chooses the object, the number and range of views, and the line, and checks your answer about what limits the filtered image.",
+        "interactionHint": "Compare many views over a narrow range with few views over the full range."
+      },
+      "currentDetailsPattern": "Object: {{object}}. The scan has {{views}} views spread over {{range}}°. Along the line at height {{height}} cm, the filtered image typically differs from the object by {{error}} per cm.",
+      "controls": {
+        "objectHelp": "Chooses what is scanned.",
+        "viewsHelp": "Sets how many views are spread over the range of angles.",
+        "coverageHelp": "Sets how far the scanner turns, starting from 0°.",
+        "lineHeightHelp": "Moves the line along which the images are compared.",
+        "questionHelp": "Judge the filtered image, then check.",
+        "checkHelp": "Tries both changes and compares the errors that remain."
+      }
+    },
+    "exposureBudget": {
+      "screenSummary": {
+        "playArea": "The play area shows the latest image of a slice with a faint hidden spot, a movable marker that averages the image, and a table of scans.",
+        "controlArea": "The control area chooses a case, divides a photon budget among views, scans, and checks whether the marker is on the spot.",
+        "interactionHint": "Scan, then move the marker in search of a reading above that of soft tissue."
+      },
+      "currentDetailsPattern": "Case {{case}}. The next scan will have {{views}} views with {{photons}} photons per ray. Electronic noise: {{noise}}. {{latest}}",
+      "controls": {
+        "markerHelp": "Averages the image inside its circle. Move with the arrow keys. Hold Shift for smaller steps.",
+        "budgetHelp": "Sets the photons shared by all the views of a scan.",
+        "viewsHelp": "Divides the photons among this many views.",
+        "electronicNoiseHelp": "Adds a random error of about 40 photons to every reading, however few photons it has.",
+        "scanHelp": "Makes a new image with the present settings.",
+        "checkHelp": "Compares the marker with the hidden spot."
+      },
+      "responses": {
+        "scannedPattern": "Scan {{number}}: {{views}} views with {{photons}} photons per ray. Grain {{grain}} per cm.",
+        "movedPattern": "Marker at x {{x}}, y {{y}}. {{probe}}"
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Example Toggle"
+    "title": "Simulation"
   }
 }

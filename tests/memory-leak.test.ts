@@ -9,11 +9,17 @@
  * tests below using forceGC().
  */
 
-// seed:leak-imports:start
-import { TimeModel } from "../src/common/TimeModel.js";
-// seed:leak-imports:end
+import { AttenuationModel } from "../src/attenuation/model/AttenuationModel.js";
+import { ChoiceCheck } from "../src/common/model/ChoiceCheck.js";
+import { ExposureBudgetModel } from "../src/exposure-budget/model/ExposureBudgetModel.js";
+import { ProjectionsModel } from "../src/projections/model/ProjectionsModel.js";
+import { ReconstructionModel } from "../src/reconstruction/model/ReconstructionModel.js";
 import { describeDisposalLeaks } from "./helpers/memoryLeak.js";
 
-// seed:leak-cases:start
-describeDisposalLeaks([{ name: "TimeModel", create: () => new TimeModel(), idempotentDispose: true }]);
-// seed:leak-cases:end
+describeDisposalLeaks([
+  { name: "ChoiceCheck", create: () => new ChoiceCheck<string>("a") },
+  { name: "AttenuationModel", create: () => new AttenuationModel() },
+  { name: "ProjectionsModel", create: () => new ProjectionsModel() },
+  { name: "ReconstructionModel", create: () => new ReconstructionModel() },
+  { name: "ExposureBudgetModel", create: () => new ExposureBudgetModel() },
+]);

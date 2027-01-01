@@ -1,27 +1,195 @@
 {
-  "title": "Modèle de Simulation",
+  "title": "Tomodensitométrie",
   "screens": {
-    "sim": "Simulation"
+    "attenuation": "Atténuation",
+    "projections": "Projections",
+    "reconstruction": "Reconstruction",
+    "exposureBudget": "Dose limitée"
+  },
+  "common": {
+    "check": "Vérifier",
+    "correct": "Oui.",
+    "incorrect": "Pas tout à fait.",
+    "case": "Cas",
+    "views": "Vues",
+    "centimetersPattern": "{{value}} cm",
+    "degreesPattern": "{{value}}°"
+  },
+  "attenuation": {
+    "thicknessHeading": "Épaisseur de chaque couche",
+    "lung": "Poumon",
+    "softTissue": "Tissu mou",
+    "bone": "Os",
+    "boneFirst": "L'os en premier",
+    "graphHeading": "Graphique",
+    "fractionGraph": "Fraction de photons restante",
+    "sumGraph": "Somme cumulée de μ × épaisseur",
+    "depthAxis": "Profondeur (cm)",
+    "sumHeading": "μ (par cm) × épaisseur (cm)",
+    "termPattern": "{{coefficient}} × {{thickness}} = {{contribution}}",
+    "sumPattern": "Somme : {{value}}",
+    "fractionPattern": "Fraction restante : T = e<sup>−{{sum}}</sup> = {{fraction}}",
+    "photonsPattern": "Arrivés pour 1000 envoyés : {{value}}",
+    "question": "Si chaque couche double, T devient :",
+    "half": "T ÷ 2",
+    "squared": "T × T",
+    "same": "T, comme avant",
+    "explainDoublingPattern": "La somme double de {{sum}} à {{doubleSum}}, donc T passe de {{fraction}} à {{newFraction}} : T × T.",
+    "explainNothing": "Rien n'est dans le faisceau : tous les photons passent et T reste égal à 1."
+  },
+  "projections": {
+    "scannerTitle": "Scanner, vu de face",
+    "sinogramTitle": "Sinogramme : une colonne par vue",
+    "viewTitle": "Cette vue : somme de μ × épaisseur",
+    "angleAxis": "Angle de la vue (degrés)",
+    "positionAxis": "Position sur le détecteur (cm)",
+    "strongestPattern": "Rayon le plus absorbé : {{value}} cm",
+    "markerRayPattern": "Rayon passant par le repère : {{value}} cm",
+    "markerPattern": "Repère : x = {{x}} cm, y = {{y}} cm",
+    "angle": "Angle de la vue",
+    "scanAll": "Balayer tous les angles",
+    "showMarkerTrace": "Trace du repère",
+    "showInside": "Montrer l'intérieur",
+    "task": "Placez le repère sur la tige dense",
+    "mismatchPattern": "Pas là. Dans la vue à {{angle}}°, la tige est à {{rod}} cm sur le détecteur, mais le repère est à {{marker}} cm.",
+    "ambiguous": "Le repère convient à toutes les vues enregistrées, mais d'autres points du rayon aussi. Enregistrez d'autres vues.",
+    "foundPattern": "Oui. La tige est à x = {{x}} cm, y = {{y}} cm. Sa trace est s = x cos θ + y sin θ."
+  },
+  "reconstruction": {
+    "object": "Objet",
+    "ordinaryTitle": "Rétroprojection simple",
+    "filteredTitle": "Rétroprojection filtrée",
+    "fixedScale": "Blanc : 0.6 par cm ou plus",
+    "relativeScale": "Blanc : le pixel le plus clair",
+    "lineGraphTitle": "μ le long de la ligne pointillée (par cm) ; image simple mise à l'échelle",
+    "lineAxis": "x (cm)",
+    "rod": "Une tige dans l'air",
+    "chest": "Thorax",
+    "pins": "Deux broches denses",
+    "coverage": "Plage d'angles",
+    "lineHeight": "Hauteur de la ligne",
+    "question": "Qu'est-ce qui aiderait le plus ?",
+    "moreViews": "Plus de vues",
+    "widerRange": "Une plage d'angles plus large",
+    "neither": "Rien : elle est déjà proche",
+    "errorsPattern": "Erreur typique : {{now}} par cm. Avec 180 vues : {{moreViews}}. Avec les 180° : {{widerRange}}.",
+    "explainMoreViews": "Trop peu de vues laisse des stries.",
+    "explainWiderRange": "Les bords qu'aucun rayon ne longe sont perdus.",
+    "explainNeither": "L'image est déjà proche d'un balayage complet.",
+    "explainBoth": "Les deux aideraient à peu près autant."
+  },
+  "exposureBudget": {
+    "imageTitle": "Image filtrée de la coupe",
+    "scanHint": "Appuyez sur Balayer pour obtenir une image",
+    "scaleNote": "Niveaux de gris : noir 0.1 par cm, blanc 0.3 par cm",
+    "tissue": "Tissu mou : 0.200 par cm",
+    "probePattern": "Dans le repère : {{mean}} ± {{deviation}} par cm.",
+    "noImage": "Aucun balayage pour l'instant.",
+    "logHeading": "Balayages de ce cas",
+    "grainNote": "Le grain est la variation des pixels (par cm) dans le tissu uniforme au centre.",
+    "scanColumn": "Balayage",
+    "photonsColumn": "Par rayon",
+    "electronicsColumn": "Bruit élec.",
+    "grainColumn": "Grain",
+    "on": "oui",
+    "off": "non",
+    "budgetHeading": "Photons pour tout le balayage",
+    "lowBudget": "0.3 million par cellule",
+    "mediumBudget": "1 million par cellule",
+    "highBudget": "3 millions par cellule",
+    "photonsPattern": "Photons par rayon : {{value}}",
+    "electronicNoise": "Bruit électronique",
+    "scan": "Balayer",
+    "task": "Placez le repère sur la tache pâle",
+    "noScan": "Balayez d'abord la coupe.",
+    "missedPattern": "Pas là. Le repère indique {{mean}} et le tissu mou vaut {{tissue}}. Une zone claire peut aussi être du bruit ou une strie.",
+    "foundPattern": "Oui. Le contour de la tache est affiché. Sa vraie valeur est {{spot}} par cm et le repère indique {{mean}}."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "markerName": "Repère",
+      "caseHelp": "Chaque cas cache un objet différent. Un numéro de cas donne toujours le même.",
+      "casePattern": "Cas {{case}}. Un nouvel objet est caché.",
+      "resetAllHelp": "Remet cet écran dans son état initial.",
+      "resetAll": "Écran réinitialisé."
+    },
+    "attenuation": {
       "screenSummary": {
-        "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
-        "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
-        "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
+        "playArea": "La zone de jeu montre un faisceau de rayons X qui traverse des couches de poumon, de tissu mou et d'os jusqu'à un détecteur, un graphique selon la profondeur et la somme de μ fois l'épaisseur.",
+        "controlArea": "La zone de commande règle les couches, choisit le graphique et vérifie une prédiction sur leur doublement.",
+        "interactionHint": "Modifiez une épaisseur et comparez la réponse de la somme et de la fraction."
       },
-      "currentDetails": "La simulation est dans son état initial.",
+      "currentDetailsPattern": "Le faisceau traverse {{lung}} cm de poumon, {{softTissue}} cm de tissu mou et {{bone}} cm d'os, {{order}}. La somme de μ fois l'épaisseur est {{sum}} et la fraction de photons restante est {{fraction}}.",
+      "lungFirst": "le poumon en premier",
+      "boneFirst": "l'os en premier",
       "controls": {
-        "exampleControl": "Contrôle d'exemple",
-        "resetAllHelp": "Ramène la simulation à son état initial."
+        "thicknessHelp": "Règle la distance que le faisceau parcourt dans ce matériau.",
+        "boneFirstHelp": "Inverse l'ordre dans lequel le faisceau rencontre les couches.",
+        "graphHelp": "Choisit ce qui est tracé selon la profondeur.",
+        "questionHelp": "T est la fraction de photons restante. Prédisez, puis vérifiez.",
+        "checkHelp": "Vérifie votre prédiction et explique le résultat."
+      }
+    },
+    "projections": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre un scanner autour d'un cylindre qui cache une tige dense, un repère mobile, le sinogramme déjà enregistré et un graphique de la vue actuelle.",
+        "controlArea": "La zone de commande choisit un cas, fait tourner le scanner et vérifie si le repère est sur la tige.",
+        "interactionHint": "La vue à 0° donne le x de la tige et la vue à 90° donne son y."
+      },
+      "currentDetailsPattern": "Cas {{case}}. L'angle de la vue est {{angle}}° et {{count}} vues sur {{total}} sont enregistrées. Dans cette vue, le rayon le plus absorbé est à {{strongest}} cm et le rayon passant par le repère à {{markerRay}} cm. Le repère est à x {{x}} cm, y {{y}} cm. {{inside}}",
+      "insideHidden": "L'intérieur est caché.",
+      "insideShownPattern": "La tige dense est à x {{x}} cm, y {{y}} cm.",
+      "controls": {
+        "markerHelp": "Déplacez-le avec les touches fléchées. Maintenez Maj pour des pas plus petits.",
+        "angleHelp": "Fait tourner la source et le détecteur et enregistre chaque vue au passage.",
+        "scanAllHelp": "Enregistre les vues à tous les angles.",
+        "showMarkerTraceHelp": "Trace l'endroit où un objet placé au repère apparaîtrait dans le sinogramme.",
+        "showInsideHelp": "Montre la tige et un bouchon moins dense dans le cylindre.",
+        "checkHelp": "Compare le repère aux vues enregistrées."
       },
       "responses": {
-        "resetAll": "La simulation a été réinitialisée à son état initial."
+        "movedPattern": "Repère à x {{x}}, y {{y}}. Son rayon est à {{markerRay}} cm et le plus absorbé à {{strongest}} cm.",
+        "allRecorded": "Les 60 vues sont enregistrées."
+      }
+    },
+    "reconstruction": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre un objet, son image par rétroprojection simple, son image par rétroprojection filtrée et un graphique des trois le long d'une ligne.",
+        "controlArea": "La zone de commande choisit l'objet, le nombre et la plage des vues et la ligne, et vérifie votre réponse sur ce qui limite l'image filtrée.",
+        "interactionHint": "Comparez beaucoup de vues sur une plage étroite avec peu de vues sur toute la plage."
+      },
+      "currentDetailsPattern": "Objet : {{object}}. Le balayage compte {{views}} vues réparties sur {{range}}°. Le long de la ligne à {{height}} cm de hauteur, l'image filtrée diffère typiquement de l'objet de {{error}} par cm.",
+      "controls": {
+        "objectHelp": "Choisit ce qui est balayé.",
+        "viewsHelp": "Règle le nombre de vues réparties sur la plage d'angles.",
+        "coverageHelp": "Règle la rotation du scanner, à partir de 0°.",
+        "lineHeightHelp": "Déplace la ligne le long de laquelle les images sont comparées.",
+        "questionHelp": "Jugez l'image filtrée, puis vérifiez.",
+        "checkHelp": "Essaie les deux changements et compare les erreurs restantes."
+      }
+    },
+    "exposureBudget": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre la dernière image d'une coupe qui cache une tache pâle, un repère mobile qui fait la moyenne de l'image et un tableau des balayages.",
+        "controlArea": "La zone de commande choisit un cas, répartit les photons entre les vues, balaie et vérifie si le repère est sur la tache.",
+        "interactionHint": "Balayez, puis déplacez le repère à la recherche d'une lecture supérieure à celle du tissu mou."
+      },
+      "currentDetailsPattern": "Cas {{case}}. Le prochain balayage aura {{views}} vues avec {{photons}} photons par rayon. Bruit électronique : {{noise}}. {{latest}}",
+      "controls": {
+        "markerHelp": "Fait la moyenne de l'image dans son cercle. Déplacez-le avec les touches fléchées. Maintenez Maj pour des pas plus petits.",
+        "budgetHelp": "Règle les photons partagés par toutes les vues d'un balayage.",
+        "viewsHelp": "Répartit les photons entre ce nombre de vues.",
+        "electronicNoiseHelp": "Ajoute à chaque lecture une erreur aléatoire d'environ 40 photons, même si elle en compte peu.",
+        "scanHelp": "Crée une nouvelle image avec les réglages actuels.",
+        "checkHelp": "Compare le repère à la tache cachée."
+      },
+      "responses": {
+        "scannedPattern": "Balayage {{number}} : {{views}} vues avec {{photons}} photons par rayon. Grain {{grain}} par cm.",
+        "movedPattern": "Repère à x {{x}}, y {{y}}. {{probe}}"
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Exemple de bascule"
+    "title": "Simulation"
   }
 }

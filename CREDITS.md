@@ -1,6 +1,6 @@
-# Credits — SceneryStackTemplate
+# Credits — Computed Tomography
 
-Reusable SceneryStack simulation template (one or N screens) with Vite, TypeScript, Biome, PWA support, and i18n scaffolding.
+An original OpenLyceum simulation of how CT scanners turn X-ray measurements into images of a slice.
 
 ## License
 
